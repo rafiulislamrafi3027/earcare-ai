@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log in | Otoscopic AI Portal</title>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <main class="login-wrap">
+    <div class="card login-card">
+      <div class="brand"><span class="brand-mark">AI</span>Otoscopic AI Portal</div>
+      <p class="muted small"><a href="/">← Back to home</a><br />For registered doctors only. Accounts are created by the administrator.</p>
+      <div id="msg"></div>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="btn block" type="submit" id="submit">Log in</button>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

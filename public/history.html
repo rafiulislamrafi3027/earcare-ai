@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>History | Otoscopic AI Portal</title>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Examination history</h1>
+        <p class="muted" id="scope-text">Your previous examinations.</p>
+      </div>
+      <a class="btn" href="/new">New examination</a>
+    </div>
+    <section class="card">
+      <form class="toolbar" id="filters">
+        <input id="q" type="search" placeholder="Search patient name" />
+        <select id="label">
+          <option value="">All results</option>
+          <option>Chronic otitis media</option>
+          <option>Earwax plug</option>
+          <option>Myringosclerosis</option>
+          <option>Normal</option>
+        </select>
+        <button class="btn secondary" type="submit">Search</button>
+      </form>
+      <div id="msg"></div>
+      <div class="table-wrap">
+        <table>
+          <thead id="thead"></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span class="small muted" id="count"></span>
+        <div>
+          <button class="btn secondary small" id="prev">Previous</button>
+          <button class="btn secondary small" id="next">Next</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/history.js"></script>
+</body>
+</html>

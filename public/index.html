@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EarCare AI | AI-assisted otoscopic image analysis</title>
+  <meta name="description" content="EarCare AI: AI-assisted analysis of otoscopic ear images with Grad-CAM explanations, for doctors." />
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/landing.css" />
+</head>
+<body>
+  <!-- ============ header ============ -->
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="logo" href="/" aria-label="EarCare AI home">
+        <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M16 30c-3-3-4-7-4-11a12 12 0 0 1 24 0c0 5-3 7-5 9s-3 4-3 7a5 5 0 0 1-9 2" />
+          <path d="M20 21a4 4 0 0 1 8 0c0 2-1.5 3-2.5 4" />
+          <path d="M4 24h5l2-4 3 8 2-4h3" class="pulse-line" />
+        </svg>
+        <span><strong>EarCare AI</strong><small>Smart Ear Care</small></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="#top" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#ai-detection">AI Detection</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Switch theme"></button>
+        <a class="btn btn-outline btn-sm" href="/login" id="login-link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
+          <span>Login</span>
+        </a>
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ hero ============ -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" /></svg>AI-Powered Healthcare</span>
+          <h1>Advanced Ear Care,<br />Powered by <span class="accent">AI</span></h1>
+          <p class="lead">Experience smarter ear healthcare with AI-assisted otoscopic image analysis, built to support doctors' decisions.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="/login" data-portal-link>
+              Try AI Detection
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a class="btn btn-outline" href="#how-it-works">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M10 9l5 3-5 3z" /></svg>
+              How It Works
+            </a>
+          </div>
+          <ul class="trust">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>Trusted &amp; Secure</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></svg>Fast Results</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" /></svg>Better Care</li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <div class="blob" aria-hidden="true"></div>
+          <div class="hero-photo-wrap"><img class="hero-photo" src="/img/hero-doctor.webp" alt="A doctor examining a patient's ear with an otoscope" width="875" height="900" /></div>
+          <div class="scan" aria-hidden="true">
+            <img src="/img/ear-closeup.webp" alt="" width="200" height="200" />
+            <span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span>
+            <span class="scan-line"></span>
+          </div>
+          <div class="dots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ services ============ -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Our Services</h2>
+          <p>Ear care support tools in one place</p>
+        </div>
+        <div class="cards-4">
+          <article class="card service">
+            <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /><rect x="9.5" y="9.5" width="5" height="5" rx="1" /><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" /></svg></div>
+            <h3>AI Ear Disease Detection</h3>
+            <p>Analyse otoscopic images with a CNN + Transformer ensemble.</p>
+          </article>
+          <article class="card service">
+            <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" /></svg></div>
+            <h3>Visual Explanation</h3>
+            <p>Grad-CAM and Grad-CAM++ show where the model looked.</p>
+          </article>
+          <article class="card service">
+            <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2" /><path d="M16 10l6-3v10l-6-3z" /></svg></div>
+            <h3>Live Camera Analysis</h3>
+            <p>Connect a digital otoscope or webcam and see results live.</p>
+          </article>
+          <article class="card service">
+            <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></svg></div>
+            <h3>Examination Records</h3>
+            <p>Every analysis is saved with the patient's details for review.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AI detection ============ -->
+    <section class="section detect-section" id="ai-detection">
+      <div class="wrap detect">
+        <div class="detect-text">
+          <span class="pill small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>AI Detection</span>
+          <h2>Detect Ear Diseases with AI Precision</h2>
+          <p>Upload an otoscopic image and get an AI analysis with Grad-CAM visualisation in a few seconds.</p>
+          <ul class="checks">
+            <li>4 diagnostic classes</li>
+            <li>Ensemble of 5 DenseNet121 + DeiT-S models</li>
+            <li>Visual explanation for every result</li>
+          </ul>
+          <a class="btn btn-primary" href="/login" data-portal-link>Try AI Detection <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+        </div>
+
+        <div class="demo card" aria-label="Example of an analysis">
+          <span class="demo-tag" id="demo-tag">Example output</span>
+          <div class="demo-input">
+            <a class="upload-box" href="/login" data-portal-link title="Doctors: log in to analyse an image">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8" /><path d="M12 12v8M9 15l3-3 3 3" /></svg>
+              <strong>Upload Otoscopic Image</strong>
+              <span>Doctors: log in to analyse an image</span>
+            </a>
+            <img class="demo-ear" id="demo-ear" src="/img/ear-closeup.webp" alt="Example otoscopic ear image" width="200" height="200" loading="lazy" />
+          </div>
+          <svg class="demo-arrow" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30c8-12 20-16 32-12" /><path d="M32 10l8 8-10 4" /></svg>
+          <div class="demo-result">
+            <div class="result-top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M7.5 12.5l3 3 6-6.5" /></svg>Prediction Result</div>
+            <div class="result-body">
+              <h3 id="pred-label">Chronic otitis media</h3>
+              <div class="conf"><span>Confidence</span><b id="pred-conf">91.3%</b></div>
+              <div class="bar"><span id="pred-bar"></span></div>
+              <div class="cam" id="cam-box">
+                <img src="/img/gradcam-example.webp" alt="Example Grad-CAM heatmap over the ear image" width="200" height="200" loading="lazy" />
+                <span>Grad-CAM<br />Visualisation</span>
+              </div>
+            </div>
+          </div>
+          <div class="demo-classes">
+            <h4>All Classes</h4>
+            <ul id="class-list">
+              <li><i class="dot d1"></i>Normal</li>
+              <li><i class="dot d2"></i>Chronic otitis media</li>
+              <li><i class="dot d3"></i>Earwax plug</li>
+              <li><i class="dot d4"></i>Myringosclerosis</li>
+            </ul>
+          </div>
+          <p class="demo-note" id="demo-note">Illustration of the result screen. Values and heatmap are examples, not a real patient's result.</p>
+        </div>
+      </div>
+      <div class="wrap more-results hidden" id="more-results">
+        <div class="more-grid hidden" id="more-grid"></div>
+        <button type="button" class="btn btn-outline see-more" id="see-more" aria-expanded="false" aria-controls="more-grid">See more results</button>
+      </div>
+    </section>
+
+    <!-- ============ research results ============ -->
+    <section class="section stats-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Built on Careful Research</h2>
+          <p>Evaluated with group-aware nested cross-validation on a public otoscopic dataset</p>
+        </div>
+        <div class="stats">
+          <div class="stat card"><b>4</b><span>Ear conditions classified</span></div>
+          <div class="stat card"><b>5</b><span>Models in the ensemble</span></div>
+          <div class="stat card"><b>≈94%</b><span>Accuracy on held-out test images</span></div>
+          <div class="stat card"><b>Grad-CAM</b><span>Explanation for every result</span></div>
+        </div>
+        <p class="fine">Research results on one dataset. Performance on images from other devices or clinics may be lower.</p>
+      </div>
+    </section>
+
+    <!-- ============ how it works ============ -->
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How It Works</h2>
+          <p>From image to result in a few simple steps</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <div class="ico round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8" /><path d="M12 12v8M9 15l3-3 3 3" /></svg></div>
+            <div><b>1. Upload</b>Ear image or live camera</div>
+          </li>
+          <li>
+            <div class="ico round"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /><rect x="9.5" y="9.5" width="5" height="5" rx="1" /><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" /></svg></div>
+            <div><b>2. AI Analyses</b>Preprocessing + 5-model ensemble</div>
+          </li>
+          <li>
+            <div class="ico round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13l2 2 4-4" /></svg></div>
+            <div><b>3. Preliminary Result</b>Class, confidence and Grad-CAM</div>
+          </li>
+          <li>
+            <div class="ico round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3" /><path d="M10 13v3a5 5 0 0 0 10 0v-2" /><circle cx="20" cy="12" r="2" /></svg></div>
+            <div><b>4. Doctor Decides</b>The ENT specialist confirms</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ footer ============ -->
+  <footer class="site-footer" id="contact">
+    <img class="leaves left" src="/img/leaves-left.webp" alt="" aria-hidden="true" loading="lazy" />
+    <img class="leaves right" src="/img/leaves-right.webp" alt="" aria-hidden="true" loading="lazy" />
+    <div class="wrap footer-grid">
+      <div>
+        <a class="logo logo-light" href="/">
+          <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M16 30c-3-3-4-7-4-11a12 12 0 0 1 24 0c0 5-3 7-5 9s-3 4-3 7a5 5 0 0 1-9 2" />
+            <path d="M20 21a4 4 0 0 1 8 0c0 2-1.5 3-2.5 4" />
+            <path d="M4 24h5l2-4 3 8 2-4h3" class="pulse-line" />
+          </svg>
+          <span><strong>EarCare AI</strong><small>Smart Ear Care for a Healthier Life</small></span>
+        </a>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#ai-detection">AI Detection</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="/login">Doctor Login</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <ul class="contact">
+          <!-- Replace with your real contact details -->
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg><a href="mailto:contact@example.com">contact@example.com</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg>Dhaka, Bangladesh</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <!-- Replace # with your real profile links -->
+        <div class="social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" /></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" /><path d="M10 9l5 3-5 3z" /></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" /></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" /></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap">
+        <span>© <span id="year">2026</span> EarCare AI. All rights reserved.</span>
+        <span class="warn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16v.01" /></svg>This AI result is for preliminary screening only. Please consult a doctor for the final diagnosis.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>

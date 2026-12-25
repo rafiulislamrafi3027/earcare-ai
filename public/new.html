@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>New examination | Otoscopic AI Portal</title>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>New examination</h1>
+        <p class="muted">Enter the patient's details, add an otoscopic ear image and get the AI result.</p>
+      </div>
+      <div class="small muted" id="model-status"><span class="status-dot"></span>Checking the model…</div>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Patient and image</h2>
+        <div id="form-msg"></div>
+        <form id="exam-form" novalidate>
+          <div class="field">
+            <label for="patientName">Patient name</label>
+            <input id="patientName" name="patientName" maxlength="100" required />
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="patientAge">Age (years)</label>
+              <input id="patientAge" name="patientAge" type="number" min="0" max="120" required />
+            </div>
+            <div class="field">
+              <label for="patientSex">Sex</label>
+              <select id="patientSex" name="patientSex" required>
+                <option value="">Choose…</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ear">Ear</label>
+              <select id="ear" name="ear">
+                <option>Not specified</option>
+                <option>Left</option>
+                <option>Right</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Otoscopic image</label>
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab active" id="tab-upload" role="tab" aria-selected="true">Upload image</button>
+              <button type="button" class="tab" id="tab-live" role="tab" aria-selected="false">Live camera</button>
+            </div>
+
+            <div id="panel-upload">
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose or drop an ear image">
+                <img id="preview" class="hidden" alt="Selected ear image" />
+                <div id="drop-text"><strong>Click to choose</strong> or drag an image here<br /><span class="small muted">JPG, PNG, WEBP or BMP. On a phone you can take a photo.</span></div>
+              </div>
+              <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" capture="environment" class="hidden" />
+            </div>
+
+            <div id="panel-live" class="hidden">
+              <div class="live-controls">
+                <select id="camera-select" aria-label="Camera"><option value="">Default camera</option></select>
+                <button type="button" class="btn small success" id="live-start">Start camera</button>
+                <button type="button" class="btn small danger" id="live-stop" disabled>Stop</button>
+              </div>
+              <div class="video-wrap">
+                <video id="live-video" autoplay playsinline muted></video>
+                <div class="video-empty" id="video-empty">Camera is off. Press "Start camera" and allow camera access.</div>
+                <div class="video-overlay hidden" id="video-overlay"></div>
+              </div>
+              <div class="live-controls">
+                <label class="check"><input type="checkbox" id="live-auto" checked /> Analyse automatically every
+                  <select id="live-interval" aria-label="Interval">
+                    <option value="1500">1.5 s</option>
+                    <option value="2500" selected>2.5 s</option>
+                    <option value="4000">4 s</option>
+                  </select></label>
+                <button type="button" class="btn small secondary" id="live-capture" disabled>Capture this frame</button>
+              </div>
+              <p class="small muted" id="live-note">The live result is not saved. To keep one, press "Capture this frame", then "Analyse &amp; save".
+                A photo of a phone screen gives less reliable results than a real otoscope image.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes">Notes (optional)</label>
+            <textarea id="notes" name="notes" maxlength="2000" placeholder="Symptoms, history…"></textarea>
+          </div>
+          <button class="btn block" type="submit" id="analyse">Analyse &amp; save</button>
+        </form>
+      </section>
+
+      <section class="card" id="result-card">
+        <h2>Result</h2>
+        <div id="result"><div class="empty">The AI result will appear here.</div></div>
+        <div class="no-print hidden" id="result-actions">
+          <a class="btn secondary small" id="open-exam" href="#">Open examination page</a>
+          <button class="btn secondary small" id="print">Print</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/js/new-exam.js"></script>
+</body>
+</html>

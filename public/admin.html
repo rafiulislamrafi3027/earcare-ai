@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doctors | Otoscopic AI Portal</title>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Doctor accounts</h1>
+        <p class="muted">Only people with an account can use the portal. Give each doctor their email and password yourself.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <section class="card">
+        <h2>Add a doctor</h2>
+        <div id="form-msg"></div>
+        <form id="user-form" novalidate>
+          <div class="field"><label for="name">Full name</label><input id="name" maxlength="100" required /></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" required /></div>
+          <div class="field"><label for="specialty">Specialty (optional)</label><input id="specialty" maxlength="100" placeholder="e.g. ENT" /></div>
+          <div class="field"><label for="password">Temporary password (at least 8 characters)</label><input id="password" type="text" minlength="8" required autocomplete="off" /></div>
+          <div class="field">
+            <label for="role">Role</label>
+            <select id="role"><option value="doctor">Doctor</option><option value="admin">Administrator</option></select>
+          </div>
+          <button class="btn block" type="submit">Create account</button>
+        </form>
+      </section>
+      <section class="card">
+        <h2>Accounts</h2>
+        <div id="list-msg"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last login</th><th></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="pw-dialog">
+    <form method="dialog" id="pw-form">
+      <h2>Reset password</h2>
+      <p class="small muted" id="pw-for"></p>
+      <div class="field"><label for="new-pw">New password (at least 8 characters)</label><input id="new-pw" type="text" minlength="8" autocomplete="off" /></div>
+      <div id="pw-msg"></div>
+      <div class="dialog-actions">
+        <button class="btn secondary" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn" value="save" id="pw-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
